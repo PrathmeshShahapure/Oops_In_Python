@@ -1,0 +1,11 @@
+{
+    "M001": {
+        "member_id": "M001",
+        "name": "Rahul",
+        "email": "rahul@gmail.com",
+        "phone": "9876543210",
+        "borrowed_books": [
+            "B001"
+        ]
+    }
+}

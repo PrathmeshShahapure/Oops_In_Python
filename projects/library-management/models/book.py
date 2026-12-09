@@ -36,15 +36,12 @@ Available: {self.is_available}
     def mark_as_available(self):
         self.is_available = True
 
-        
-
-
-book1 = Book("B001", "Atomic Habits", "James Clear", "Self-help")
-
-book1.display_details()
-
-book1.mark_as_issued()
-print(book1.is_available)  # False
-
-book1.mark_as_available()
-print(book1.is_available)  # True
+    
+    def to_dict(self):
+        return {
+            "book_id": self.book_id,
+            "title": self.title,
+            "author": self.author,
+            "category": self.category,
+            "is_available": self.is_available
+        }

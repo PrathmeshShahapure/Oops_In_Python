@@ -13,7 +13,7 @@
 # One additional challenge: Import date and timedelta from datetime yourself.
 
 from datetime import date, timedelta
-
+from utils.fine_calculator import calculate_fine
 class Transaction:
 
     def __init__(self,transaction_id,book_id,member_id):
@@ -23,6 +23,7 @@ class Transaction:
         self.issue_date= date.today()
         self.due_date= self.issue_date + timedelta(days=14)
         self.return_date=None
+        self.fine = 0
 
     def mark_as_returned(self):
         self.return_date=date.today()
@@ -38,4 +39,21 @@ Due Date: {self.due_date}
 Return Date: {self.return_date}
 """)
 
-        
+    def calculate_transaction_fine(self):
+        if self.return_date is None:
+            print("Book has not been returned yet.")
+            return
+
+        self.fine = calculate_fine(self.due_date, self.return_date)
+        return self.fine
+
+    def to_dict(self):
+        return {
+            "transaction_id": self.transaction_id,
+            "book_id": self.book_id,
+            "member_id": self.member_id,
+            "issue_date": self.issue_date.isoformat(),
+            "due_date": self.due_date.isoformat(),
+            "return_date": self.return_date.isoformat() if self.return_date else None,
+            "fine": self.fine
+        }

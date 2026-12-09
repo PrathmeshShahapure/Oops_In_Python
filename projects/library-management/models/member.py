@@ -39,4 +39,13 @@ Borrowed Book: {self.borrowed_books}
            else:
                   print("Invalid Book id")
 
+    def to_dict(self):
+        return {
+            "member_id": self.member_id,
+            "name": self.name,
+            "email": self.email,
+            "phone": self.phone,
+            "borrowed_books": self.borrowed_books
+        }
+
     
