@@ -1,9 +1,0 @@
-{
-    "B001": {
-        "book_id": "B001",
-        "title": "Atomic Habits",
-        "author": "James Clear",
-        "category": "Self-help",
-        "is_available": false
-    }
-}
