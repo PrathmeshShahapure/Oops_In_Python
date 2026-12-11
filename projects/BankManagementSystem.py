@@ -15,6 +15,10 @@ class BankAccount(ABC):
     def balance(self):
         return self.__balance
 
+    @classmethod
+    def change_bank_name(cls, new_name):
+        cls.bank_name = new_name
+
     def deposit(self,amount):
         if(amount<=0):
             print("Please Enter a Valid Amount ")
@@ -40,16 +44,21 @@ class BankAccount(ABC):
     def display_info(self):
         print(f"Account: {self.account_number} | Name: {self.holder_name} | Balance: {self.__balance}")
 
+
     def verify_pin(self,pin):
         if self.__pin == pin:
             return True
         else:
             return False
-
+       
+    @staticmethod
+    def is_valid_pin(pin):
+        return len(pin) == 4 and pin.isdigit()
+    
     def change_pin(self,old_pin, new_pin):
         if(old_pin != self.__pin ):
             print("Old Pin is incorrect ")
-        elif (len(new_pin)!=4 or not new_pin.isdigit() ):
+        elif not BankAccount.is_valid_pin(new_pin):
             print("New Pin Must have Length 4 and it should be of all numbers ")
         else:
             self.__pin =new_pin
@@ -62,6 +71,9 @@ class BankAccount(ABC):
     @abstractmethod
     def account_type(self):
         pass
+
+    def __str__(self):
+        return f"{self.account_type()} | {self.account_number} | {self.holder_name} | {self.balance}"
 
 class SavingsAccount(BankAccount):
 
@@ -144,6 +156,11 @@ class Bank:
         else :
             print("Transfer failed")
             return False
+
+        
+    def __len__(self):
+        return len(self.customers)
+
 
 
 
