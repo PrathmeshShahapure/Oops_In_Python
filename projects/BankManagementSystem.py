@@ -1,5 +1,5 @@
-
-class BankAccount:
+from abc import ABC,abstractmethod 
+class BankAccount(ABC):
 
     bank_name="State Bank"
     total_accounts=0
@@ -25,16 +25,17 @@ class BankAccount:
     def withdraw(self,amount,pin):
         if not  self.verify_pin(pin):
           print("Incorrect Pin")
+          return False
         elif amount <= 0:
             print("Invalid amount")
+            return False
         elif amount > self.withdraw_limit():
             print("Insufficient balance")
+            return False
         else :
             self.__balance-=amount
             print(f"Your account is debited by {amount} .\n Avaliable Balance is {self.__balance}")
-
-    def withdraw_limit(self):
-        return self.balance
+            return True
 
     def display_info(self):
         print(f"Account: {self.account_number} | Name: {self.holder_name} | Balance: {self.__balance}")
@@ -54,8 +55,13 @@ class BankAccount:
             self.__pin =new_pin
             print("Your Pin has been changed Successfully ")
 
+    @abstractmethod
+    def withdraw_limit(self):
+       pass
+
+    @abstractmethod
     def account_type(self):
-        return "Basic"
+        pass
 
 class SavingsAccount(BankAccount):
 
@@ -88,13 +94,15 @@ class CurrentAccount(BankAccount):
     def withdraw_limit(self):
         return self.balance+5000
     
-a1 = BankAccount(1001, "Amit", "1111", 2000)
+try:
+    a1 = BankAccount(1001, "Amit", "1111", 2000)
+except TypeError:
+    print("Cannot create a BankAccount object directly")
+
 s1 = SavingsAccount(2001, "Rahul", "1234", 5000)
 c1 = CurrentAccount(3001, "Priya", "4321", 10000, "Priya Traders")
 
-for acc in [a1, s1, c1]:
+for acc in [s1, c1]:
     print(acc.account_type(), acc.withdraw_limit())
 
-s1.withdraw(4500, "1234")
-c1.withdraw(13000, "4321")
-print(c1.withdraw_limit())
+print("Total accounts:", BankAccount.total_accounts)
