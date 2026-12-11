@@ -93,16 +93,58 @@ class CurrentAccount(BankAccount):
 
     def withdraw_limit(self):
         return self.balance+5000
-    
-try:
-    a1 = BankAccount(1001, "Amit", "1111", 2000)
-except TypeError:
-    print("Cannot create a BankAccount object directly")
 
-s1 = SavingsAccount(2001, "Rahul", "1234", 5000)
-c1 = CurrentAccount(3001, "Priya", "4321", 10000, "Priya Traders")
 
-for acc in [s1, c1]:
-    print(acc.account_type(), acc.withdraw_limit())
+class Customer:
 
-print("Total accounts:", BankAccount.total_accounts)
+    def __init__(self,customer_id ,name):
+        self.customer_id=customer_id
+        self.name=name
+        self.accounts=[]
+
+    def add_account(self,account):
+        self.accounts.append(account)
+
+    def total_balance(self):
+        s=0
+        for i in self.accounts:
+            s+=i.balance
+        return s
+
+class Bank:
+
+    def __init__(self,name):
+        self.name=name
+        self.customers=[]
+
+    def add_customer(self,customer):
+        self.customers.append(customer)
+
+    def find_account(self,account_number):
+        for i in self.customers:
+            for j in i.accounts:
+                if(j.account_number==account_number):
+                    return j
+        return None
+
+    def transfer(self,from_no, to_no, amount, pin):
+        f=self.find_account(from_no)
+        t= self.find_account(to_no)
+        if not f:
+             print(f" Acc {from_no} not found")
+             return False
+        
+        elif not t:
+             print(f" Acc {to_no} not found")
+             return False
+
+        if f.withdraw(amount,pin):
+            t.deposit(amount)
+            return True
+        else :
+            print("Transfer failed")
+            return False
+
+
+
+        
