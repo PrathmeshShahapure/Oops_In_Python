@@ -27,11 +27,14 @@ class BankAccount:
           print("Incorrect Pin")
         elif amount <= 0:
             print("Invalid amount")
-        elif amount > self.__balance:
+        elif amount > self.withdraw_limit():
             print("Insufficient balance")
         else :
             self.__balance-=amount
             print(f"Your account is debited by {amount} .\n Avaliable Balance is {self.__balance}")
+
+    def withdraw_limit(self):
+        return self.balance
 
     def display_info(self):
         print(f"Account: {self.account_number} | Name: {self.holder_name} | Balance: {self.__balance}")
@@ -51,6 +54,9 @@ class BankAccount:
             self.__pin =new_pin
             print("Your Pin has been changed Successfully ")
 
+    def account_type(self):
+        return "Basic"
+
 class SavingsAccount(BankAccount):
 
     def __init__(self,account_number, holder_name, pin, balance=0, interest_rate=4):
@@ -61,6 +67,12 @@ class SavingsAccount(BankAccount):
         interest=self.balance*self.interest_rate/100
         self.deposit(interest)
 
+    def withdraw_limit(self):
+        return self.balance-1000
+    
+    def account_type(self):
+        return "Savings"
+
 class CurrentAccount(BankAccount):
 
     def __init__(self,account_number, holder_name, pin, balance=0, business_name=""):
@@ -70,13 +82,19 @@ class CurrentAccount(BankAccount):
     def show_business(self):
         print(f"Business: {self.business_name}")
 
+    def account_type(self):
+        return "Current"
+
+    def withdraw_limit(self):
+        return self.balance+5000
+    
+a1 = BankAccount(1001, "Amit", "1111", 2000)
 s1 = SavingsAccount(2001, "Rahul", "1234", 5000)
 c1 = CurrentAccount(3001, "Priya", "4321", 10000, "Priya Traders")
 
-s1.add_interest()
-s1.display_info()
-c1.withdraw(2000, "4321")
-c1.show_business()
-c1.display_info()
-print("Total accounts:", BankAccount.total_accounts)
-print(isinstance(s1, BankAccount))
+for acc in [a1, s1, c1]:
+    print(acc.account_type(), acc.withdraw_limit())
+
+s1.withdraw(4500, "1234")
+c1.withdraw(13000, "4321")
+print(c1.withdraw_limit())
