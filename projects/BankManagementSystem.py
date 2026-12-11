@@ -51,5 +51,32 @@ class BankAccount:
             self.__pin =new_pin
             print("Your Pin has been changed Successfully ")
 
+class SavingsAccount(BankAccount):
 
-        
+    def __init__(self,account_number, holder_name, pin, balance=0, interest_rate=4):
+        super().__init__(account_number, holder_name, pin, balance)
+        self.interest_rate=interest_rate
+
+    def add_interest(self):
+        interest=self.balance*self.interest_rate/100
+        self.deposit(interest)
+
+class CurrentAccount(BankAccount):
+
+    def __init__(self,account_number, holder_name, pin, balance=0, business_name=""):
+        super().__init__(account_number, holder_name, pin, balance)
+        self.business_name=business_name
+
+    def show_business(self):
+        print(f"Business: {self.business_name}")
+
+s1 = SavingsAccount(2001, "Rahul", "1234", 5000)
+c1 = CurrentAccount(3001, "Priya", "4321", 10000, "Priya Traders")
+
+s1.add_interest()
+s1.display_info()
+c1.withdraw(2000, "4321")
+c1.show_business()
+c1.display_info()
+print("Total accounts:", BankAccount.total_accounts)
+print(isinstance(s1, BankAccount))
